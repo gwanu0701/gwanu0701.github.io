@@ -1,1 +1,28 @@
-[]
+[
+  {
+    "slug": "stars-and-universe-quiz",
+    "title": "우주 탐사 대작전",
+    "desc": "중2 과학 Ⅷ. 별과 우주 퀴즈 게임. 맞힐수록 탐사선이 우주로 나아가요. 스테이지·보스전·60초 타임어택.",
+    "url": "https://gwanu0701.github.io/stars-and-universe-quiz/",
+    "date": "2026-12-10",
+    "tags": [
+      "과학",
+      "중2",
+      "별과 우주",
+      "게임"
+    ]
+  },
+  {
+    "slug": "electricity-magnetism-quiz",
+    "title": "전기 도시를 밝혀라!",
+    "desc": "중2 과학 Ⅶ. 전기와 자기 퀴즈 게임. 맞힐수록 도시에 불이 켜져요. 스테이지·보스전·60초 타임어택.",
+    "url": "https://gwanu0701.github.io/electricity-magnetism-quiz/",
+    "date": "2026-12-10",
+    "tags": [
+      "과학",
+      "중2",
+      "전기와 자기",
+      "게임"
+    ]
+  }
+]
