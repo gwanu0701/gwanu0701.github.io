@@ -33,7 +33,7 @@ header p{margin:0;color:var(--mute)}
 .b:hover{border-color:var(--blue)}
 .b.pri{background:var(--blue);border-color:var(--blue);color:#fff}
 .url{grid-column:1/-1;font-size:13px;color:var(--mute);overflow-wrap:anywhere;margin:-6px 0 0}
-.empty{color:var(--mute);padding:40px 0;text-align:center}
+.empty{color:var(--mute);padding:40px 0;text-align:center;grid-column:1/-1}
 dialog{border:0;border-radius:22px;padding:28px;max-width:min(92vw,620px);text-align:center;background:var(--card);color:var(--ink)}
 dialog::backdrop{background:rgba(10,12,20,.7)}
 dialog img{width:min(78vw,460px,calc(100vh - 260px));height:auto;background:#fff;padding:10px;border-radius:14px;image-rendering:pixelated}
@@ -55,7 +55,7 @@ dialog p{margin:12px 0 18px;font-size:18px;font-weight:600;overflow-wrap:anywher
       <span class="count" id="count"></span>
     </div>
   </header>
-  <main class="grid" id="grid"></main>
+  <main class="grid" id="grid"><p class="empty">불러오는 중…</p></main>
 </div>
 
 <dialog id="big">
@@ -66,43 +66,44 @@ dialog p{margin:12px 0 18px;font-size:18px;font-weight:600;overflow-wrap:anywher
 </dialog>
 <div class="toast" id="toast" role="status"></div>
 
-<script src="apps.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const apps=(window.APPS||[]).slice().sort((a,b)=>b.date.localeCompare(a.date));
 const toast=m=>{$('toast').textContent=m;$('toast').classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').classList.remove('on'),1600)};
-
+let apps=[];
 function draw(){
   const k=$('q').value.trim().toLowerCase();
-  const list=apps.filter(a=>!k||[a.title,a.desc,(a.tags||[]).join(' ')].join(' ').toLowerCase().includes(k));
+  const list=apps.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)))
+    .filter(a=>!k||[a.title,a.desc,(a.tags||[]).join(' ')].join(' ').toLowerCase().includes(k));
   $('count').textContent=`${list.length}개${k?` / 전체 ${apps.length}개`:''}`;
-  $('grid').innerHTML=list.length?list.map(a=>{const i=apps.indexOf(a),qr=`qr/${a.slug}.png`;return `
+  $('grid').innerHTML=list.length?list.map(a=>{const qr=`qr/${encodeURIComponent(a.slug)}.png`,s=esc(a.slug);return `
     <article class="card">
-      <button class="qr" data-i="${i}" aria-label="${esc(a.title)} QR코드 크게 보기"><img src="${qr}" alt="" loading="lazy"></button>
+      <button class="qr" data-big="${s}" aria-label="${esc(a.title)} QR코드 크게 보기"><img src="${qr}" alt="" loading="lazy"></button>
       <div>
         <h2><a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.title)}</a></h2>
         <p class="desc">${esc(a.desc||'')}</p>
-        <div class="meta"><span>${esc(a.date)}</span>${(a.tags||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>
+        <div class="meta"><span>${esc(a.date||'')}</span>${(a.tags||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div>
       </div>
       <p class="url">${esc(a.url)}</p>
       <div class="acts">
         <a class="b pri" href="${esc(a.url)}" target="_blank" rel="noopener">열기</a>
-        <button class="b" data-copy="${i}">링크 복사</button>
-        <a class="b" href="${qr}" download="${esc(a.slug)}-qr.png">QR 저장</a>
-        <button class="b" data-i="${i}">QR 크게</button>
+        <button class="b" data-copy="${s}">링크 복사</button>
+        <a class="b" href="${qr}" download="${s}-qr.png">QR 저장</a>
+        <button class="b" data-big="${s}">QR 크게</button>
       </div>
-    </article>`}).join(''):'<p class="empty">찾는 웹앱이 없어요.</p>';
+    </article>`}).join(''):`<p class="empty">${apps.length?'찾는 웹앱이 없어요.':'아직 웹앱이 없어요.'}</p>`;
 }
+const find=slug=>apps.find(a=>a.slug===slug);
 $('q').addEventListener('input',draw);
 $('grid').addEventListener('click',async e=>{
-  const big=e.target.closest('[data-i]'),cp=e.target.closest('[data-copy]');
-  if(big){const a=apps[+big.dataset.i];$('bigT').textContent=a.title;$('bigImg').src=`qr/${a.slug}.png`;$('bigImg').alt=`${a.title} QR코드`;$('bigU').textContent=a.url;$('big').showModal()}
-  if(cp){const a=apps[+cp.dataset.copy];try{await navigator.clipboard.writeText(a.url);toast('링크를 복사했어요')}catch(err){prompt('링크를 복사하세요',a.url)}}
+  const big=e.target.closest('[data-big]'),cp=e.target.closest('[data-copy]');
+  if(big){const a=find(big.dataset.big);$('bigT').textContent=a.title;$('bigImg').src=`qr/${encodeURIComponent(a.slug)}.png`;$('bigImg').alt=`${a.title} QR코드`;$('bigU').textContent=a.url;$('big').showModal()}
+  if(cp){const a=find(cp.dataset.copy);try{await navigator.clipboard.writeText(a.url);toast('링크를 복사했어요')}catch(err){toast(a.url)}}
 });
 $('big').addEventListener('click',e=>{if(e.target===$('big'))$('big').close()});
-draw();
+fetch('apps.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{apps=Array.isArray(j)?j:[];draw()})
+  .catch(()=>{$('grid').innerHTML='<p class="empty">목록을 불러오지 못했어요. 잠시 후 새로고침해 보세요.</p>'});
 }
 </script>
 </body>
