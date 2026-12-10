@@ -1,14 +1,79 @@
 [
   {
-    "slug": "stars-and-universe-quiz",
-    "title": "우주 탐사 대작전",
-    "desc": "중2 과학 Ⅷ. 별과 우주 퀴즈 게임. 맞힐수록 탐사선이 우주로 나아가요. 스테이지·보스전·60초 타임어택.",
-    "url": "https://gwanu0701.github.io/stars-and-universe-quiz/",
+    "slug": "matter-properties-quiz",
+    "title": "연금술사의 실험실",
+    "desc": "중2 과학 Ⅰ. 물질의 특성 퀴즈 게임. 밀도·용해도·끓는점으로 몬스터를 물리쳐요. 스테이지·보스전·60초 타임어택.",
+    "url": "https://gwanu0701.github.io/matter-properties-quiz/",
     "date": "2026-12-10",
     "tags": [
       "과학",
       "중2",
-      "별과 우주",
+      "물질의 특성",
+      "게임"
+    ]
+  },
+  {
+    "slug": "geosphere-changes-quiz",
+    "title": "땅속 탐험대",
+    "desc": "중2 과학 Ⅱ. 지권의 변화 퀴즈 게임. 광물과 암석의 비밀을 풀며 지구 속으로 내려가요. 스테이지·보스전·60초 타임어택.",
+    "url": "https://gwanu0701.github.io/geosphere-changes-quiz/",
+    "date": "2026-12-10",
+    "tags": [
+      "과학",
+      "중2",
+      "지권의 변화",
+      "게임"
+    ]
+  },
+  {
+    "slug": "light-and-waves-quiz",
+    "title": "빛의 성을 지켜라!",
+    "desc": "중2 과학 Ⅲ. 빛과 파동 퀴즈 게임. 반사·굴절·렌즈·소리의 원리로 성을 밝혀요. 스테이지·보스전·60초 타임어택.",
+    "url": "https://gwanu0701.github.io/light-and-waves-quiz/",
+    "date": "2026-12-10",
+    "tags": [
+      "과학",
+      "중2",
+      "빛과 파동",
+      "게임"
+    ]
+  },
+  {
+    "slug": "matter-composition-quiz",
+    "title": "원소 연구소 대모험",
+    "desc": "중2 과학 Ⅳ. 물질의 구성 퀴즈 게임. 원소·원자·분자·이온으로 연구소를 지켜요. 스테이지·보스전·60초 타임어택.",
+    "url": "https://gwanu0701.github.io/matter-composition-quiz/",
+    "date": "2026-12-10",
+    "tags": [
+      "과학",
+      "중2",
+      "물질의 구성",
+      "게임"
+    ]
+  },
+  {
+    "slug": "plants-and-energy-quiz",
+    "title": "초록 숲의 수호자",
+    "desc": "중2 과학 Ⅴ. 식물과 에너지 퀴즈 게임. 광합성과 호흡으로 시든 숲을 되살려요. 스테이지·보스전·60초 타임어택.",
+    "url": "https://gwanu0701.github.io/plants-and-energy-quiz/",
+    "date": "2026-12-10",
+    "tags": [
+      "과학",
+      "중2",
+      "식물과 에너지",
+      "게임"
+    ]
+  },
+  {
+    "slug": "animals-and-energy-quiz",
+    "title": "인체 탐험 대작전",
+    "desc": "중2 과학 Ⅵ. 동물과 에너지 퀴즈 게임. 소화·순환·호흡·배설을 따라 몸속을 지켜요. 스테이지·보스전·60초 타임어택.",
+    "url": "https://gwanu0701.github.io/animals-and-energy-quiz/",
+    "date": "2026-12-10",
+    "tags": [
+      "과학",
+      "중2",
+      "동물과 에너지",
       "게임"
     ]
   },
@@ -22,6 +87,19 @@
       "과학",
       "중2",
       "전기와 자기",
+      "게임"
+    ]
+  },
+  {
+    "slug": "stars-and-universe-quiz",
+    "title": "우주 탐사 대작전",
+    "desc": "중2 과학 Ⅷ. 별과 우주 퀴즈 게임. 맞힐수록 탐사선이 우주로 나아가요. 스테이지·보스전·60초 타임어택.",
+    "url": "https://gwanu0701.github.io/stars-and-universe-quiz/",
+    "date": "2026-12-10",
+    "tags": [
+      "과학",
+      "중2",
+      "별과 우주",
       "게임"
     ]
   }
